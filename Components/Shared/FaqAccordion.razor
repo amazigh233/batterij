@@ -1,0 +1,41 @@
+@rendermode InteractiveServer
+
+<div class="space-y-3">
+    @foreach (var item in Items)
+    {
+        <div class="glass-card overflow-hidden">
+            <button @onclick="() => Toggle(item)" class="w-full flex items-center justify-between p-5 text-left hover:bg-white/5 transition-colors" aria-expanded="@(IsOpen(item))">
+                <span class="font-semibold text-white pr-4">@item.Question</span>
+                <svg class="w-5 h-5 text-energy-400 flex-shrink-0 transition-transform duration-300 @(IsOpen(item) ? "rotate-180" : "")" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+            @if (IsOpen(item))
+            {
+                <div class="px-5 pb-5 text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                    @((MarkupString)item.Answer)
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public List<FaqItem> Items { get; set; } = new();
+
+    private HashSet<string> _openItems = new();
+
+    private bool IsOpen(FaqItem item) => _openItems.Contains(item.Question);
+
+    private void Toggle(FaqItem item)
+    {
+        if (!_openItems.Add(item.Question))
+            _openItems.Remove(item.Question);
+    }
+
+    public class FaqItem
+    {
+        public string Question { get; set; } = "";
+        public string Answer { get; set; } = "";
+    }
+}

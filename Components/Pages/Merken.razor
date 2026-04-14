@@ -1,0 +1,75 @@
+@page "/merken"
+
+<SeoHead Title="Thuisbatterij merken — Tesla, LG, BYD & meer | Thuisbatterij"
+         Description="Vergelijk de beste thuisbatterij merken: Tesla Powerwall, LG RESU, BYD Battery-Box, Enphase, SolarEdge en meer. Ontdek welk merk bij jou past."
+         Keywords="thuisbatterij merken, Tesla Powerwall, LG RESU, BYD Battery-Box, Enphase, SolarEdge, Duracell, Kstar"
+         CanonicalUrl="https://www.thuisbatterij.nl/merken" />
+
+<section class="pt-28 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-on-scroll">
+            <h1 class="section-title mb-4">Thuisbatterij <span class="gradient-text">merken</span></h1>
+            <p class="section-subtitle mx-auto">Vergelijk de populairste merken en vind de thuisbatterij die bij jou past</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach (var brand in _brands)
+            {
+                <div class="glass-card-hover p-8 text-center animate-on-scroll">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl flex items-center justify-center" style="background: @brand.BgColor">
+                        <span class="text-2xl font-display font-bold" style="color: @brand.TextColor">@brand.ShortName</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">@brand.Name</h3>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">@brand.Description</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Capaciteit:</span>
+                            <span class="text-white">@brand.Capacity</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Type:</span>
+                            <span class="text-white">@brand.Type</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Prijs vanaf:</span>
+                            <span class="text-energy-400 font-semibold">@brand.Price</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10">
+                        <div class="flex justify-center gap-1">
+                            @for (int i = 0; i < brand.Stars; i++)
+                            {
+                                <svg class="w-4 h-4 text-solar-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @* Advice *@
+        <div class="mt-16 glass-card p-8 md:p-12 text-center animate-on-scroll">
+            <h2 class="font-display text-2xl font-bold text-white mb-4">Welk merk is het beste voor jou?</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+                De "beste" thuisbatterij is er een op maat van jouw situatie. Laat je adviseren door een erkend installateur 
+                die rekening houdt met jouw verbruik, zonnepanelen en wensen.
+            </p>
+            <a href="/offerte" class="btn-primary">Ontvang persoonlijk advies</a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private readonly List<Brand> _brands = new()
+    {
+        new("Tesla", "T", "Tesla Powerwall — de bekendste thuisbatterij ter wereld. Elegant design, eenvoudige installatie en volledig geautomatiseerd.", "13.5 kWh", "Lithium-ion", "€ 7.000", 5, "rgba(232,33,39,0.1)", "#E82127"),
+        new("LG", "LG", "LG RESU — compact, betrouwbaar en hoog rendement. Een populaire keuze onder installateurs in Nederland.", "9.8 - 16 kWh", "Lithium-ion", "€ 5.500", 5, "rgba(167,25,48,0.1)", "#A71930"),
+        new("BYD", "BYD", "BYD Battery-Box — modulair systeem dat meegroeit met je energiebehoefte. Uitstekende prijs-kwaliteitverhouding.", "2.5 - 12.8 kWh", "LFP", "€ 3.500", 4, "rgba(0,100,180,0.1)", "#0064B4"),
+        new("Enphase", "E", "Enphase IQ Battery — micro-inverter technologie voor maximale efficiëntie en monitoring per module.", "3.5 - 10.5 kWh", "LFP", "€ 4.000", 4, "rgba(245,130,31,0.1)", "#F5821F"),
+        new("SolarEdge", "SE", "SolarEdge Home Battery — naadloze integratie met SolarEdge omvormers. Slimme energie-optimalisatie.", "4.6 - 23 kWh", "Lithium-ion", "€ 4.500", 4, "rgba(0,154,68,0.1)", "#009A44"),
+        new("Duracell", "D", "Duracell Energy Bank — het vertrouwde Duracell nu ook als thuisbatterij. Betrouwbaar en betaalbaar.", "5 - 14 kWh", "LFP", "€ 4.000", 4, "rgba(255,165,0,0.1)", "#FFA500"),
+        new("Kstar", "K", "Kstar BluE-S — uitstekende prijs-kwaliteitverhouding met hybride omvormer. Geschikt voor nieuwbouw en renovatie.", "5.1 - 15.3 kWh", "LFP", "€ 3.000", 4, "rgba(0,123,255,0.1)", "#007BFF"),
+    };
+
+    private record Brand(string Name, string ShortName, string Description, string Capacity, string Type, string Price, int Stars, string BgColor, string TextColor);
+}

@@ -1,0 +1,422 @@
+﻿@page "/"
+
+<SeoHead Title="Thuisbatterij — Sla je energie slim op | Complete gids 2026"
+         Description="Vergelijk thuisbatterijen, ontvang gratis offertes en bespaar op je energierekening. Compleet adviesplatform over thuisbatterijen in Nederland. Kosten, merken, soorten en meer."
+         Keywords="thuisbatterij, thuisaccu, zonnepanelen, energieopslag, offerte, prijs, vergelijken, Tesla Powerwall, thuisbatterij kopen"
+         CanonicalUrl="https://www.thuisbatterij.nl"
+         StructuredData="@_organizationSchema" />
+
+@* ===== HERO SECTION ===== *@
+<section class="relative min-h-screen flex items-center overflow-hidden pt-20">
+    @* Background gradient orbs *@
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-energy-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-energy-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            @* Left: Text content *@
+            <div class="space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-energy-500/10 border border-energy-500/20 rounded-full px-4 py-2 text-sm text-energy-400">
+                    <span class="w-2 h-2 bg-energy-400 rounded-full animate-pulse"></span>
+                    Actuele prijzen 2026
+                </div>
+
+                <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-bold leading-tight">
+                    Sla je energie
+                    <span class="gradient-text"> slim op</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-400 max-w-xl leading-relaxed">
+                    Vergelijk thuisbatterijen, ontvang gratis offertes van erkende installateurs en bespaar tot 70% op je energierekening.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="/offerte" class="btn-primary text-lg px-10 py-5">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Gratis offerte aanvragen
+                    </a>
+                    <a href="/soorten" class="btn-secondary text-lg px-10 py-5">
+                        Meer informatie
+                    </a>
+                </div>
+
+                @* Trust indicators *@
+                <div class="flex flex-wrap gap-6 justify-center lg:justify-start pt-4">
+                    <div class="flex items-center gap-2 text-gray-400 text-sm">
+                        <svg class="w-5 h-5 text-energy-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Gratis &amp; vrijblijvend
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 text-sm">
+                        <svg class="w-5 h-5 text-energy-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Erkende installateurs
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 text-sm">
+                        <svg class="w-5 h-5 text-energy-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Vergelijk &amp; bespaar
+                    </div>
+                </div>
+            </div>
+
+            @* Right: 3D Battery Model *@
+            <div class="relative">
+                <div class="absolute inset-0 bg-energy-500/10 rounded-3xl blur-3xl"></div>
+                <BatteryModel3D />
+            </div>
+        </div>
+    </div>
+
+    @* Scroll indicator *@
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+    </div>
+</section>
+
+@* ===== USP CARDS ===== *@
+<section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            @* Kosten *@
+            <a href="/faq" class="glass-card-hover p-6 group animate-on-scroll">
+                <div class="w-12 h-12 bg-energy-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-energy-500/20 transition-colors">
+                    <svg class="w-6 h-6 text-energy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Kosten 2026</h3>
+                <p class="text-gray-400 text-sm">Wat betaal je gemiddeld voor een thuisbatterij in 2026? Actuele kosten.</p>
+            </a>
+
+            @* Merken *@
+            <a href="/merken" class="glass-card-hover p-6 group animate-on-scroll" style="transition-delay: 100ms">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
+                    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Merken</h3>
+                <p class="text-gray-400 text-sm">Van LG tot Tesla: welk merk is geschikt voor jou?</p>
+            </a>
+
+            @* Voordelen *@
+            <a href="/soorten" class="glass-card-hover p-6 group animate-on-scroll" style="transition-delay: 200ms">
+                <div class="w-12 h-12 bg-solar-400/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-solar-400/20 transition-colors">
+                    <svg class="w-6 h-6 text-solar-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Voordelen</h3>
+                <p class="text-gray-400 text-sm">Bespaar tot 70% en word onafhankelijker van het net.</p>
+            </a>
+
+            @* Offertes *@
+            <a href="/offerte" class="glass-card-hover p-6 group animate-on-scroll" style="transition-delay: 300ms">
+                <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple-500/20 transition-colors">
+                    <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Offertes aanvragen</h3>
+                <p class="text-gray-400 text-sm">Vergelijk erkende installateurs &amp; prijzen in jouw buurt.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+@* ===== HOW IT WORKS ===== *@
+<section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-on-scroll">
+            <h2 class="section-title mb-4">Hoe werkt een <span class="gradient-text">thuisbatterij</span>?</h2>
+            <p class="section-subtitle mx-auto">Een thuisbatterij slaat overtollige zonne-energie op voor later gebruik</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            @* Connection lines (desktop) *@
+            <div class="hidden md:block absolute top-24 left-1/3 right-1/3 h-0.5 bg-gradient-to-r from-solar-400 via-energy-500 to-blue-400"></div>
+
+            @* Step 1 *@
+            <div class="text-center animate-on-scroll">
+                <div class="w-20 h-20 bg-solar-400/10 rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10">
+                    <svg class="w-10 h-10 text-solar-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </div>
+                <div class="text-sm font-semibold text-solar-400 mb-2">Stap 1</div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Zonnepanelen opwekken</h3>
+                <p class="text-gray-400">Je zonnepanelen produceren overdag meer energie dan je verbruikt.</p>
+            </div>
+
+            @* Step 2 *@
+            <div class="text-center animate-on-scroll" style="transition-delay: 150ms">
+                <div class="w-20 h-20 bg-energy-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10">
+                    <svg class="w-10 h-10 text-energy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div class="text-sm font-semibold text-energy-400 mb-2">Stap 2</div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Batterij slaat op</h3>
+                <p class="text-gray-400">De thuisbatterij slaat de overtollige energie op in plaats van terug te leveren aan het net.</p>
+            </div>
+
+            @* Step 3 *@
+            <div class="text-center animate-on-scroll" style="transition-delay: 300ms">
+                <div class="w-20 h-20 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10">
+                    <svg class="w-10 h-10 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                </div>
+                <div class="text-sm font-semibold text-blue-400 mb-2">Stap 3</div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Huis van stroom voorzien</h3>
+                <p class="text-gray-400">'s Avonds en 's nachts gebruik je de opgeslagen energie. Zo verbruik je tot 70% meer eigen stroom.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ===== PRICE TABLE ===== *@
+<section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-on-scroll">
+            <h2 class="section-title mb-4">Kosten thuisbatterij <span class="gradient-text">2026</span></h2>
+            <p class="section-subtitle mx-auto">Gemiddelde prijzen inclusief plaatsing (excl. btw)</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto animate-on-scroll">
+            @* Small *@
+            <div class="glass-card p-8 text-center hover:border-energy-500/30 transition-all">
+                <div class="text-sm font-semibold text-energy-400 mb-2">Klein</div>
+                <h3 class="font-display text-2xl font-bold text-white mb-1">3 kWh</h3>
+                <p class="text-gray-500 text-sm mb-6">Ideaal voor 1-2 personen</p>
+                <div class="text-4xl font-display font-bold text-white mb-1">€ 4.000</div>
+                <p class="text-gray-500 text-sm mb-8">vanaf prijs</p>
+                <a href="/offerte" class="btn-secondary w-full text-sm py-3">Offerte aanvragen</a>
+            </div>
+
+            @* Medium — highlighted *@
+            <div class="glass-card p-8 text-center border-energy-500/40 relative overflow-hidden hover:shadow-lg hover:shadow-energy-500/10 transition-all">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-energy-400 to-energy-600"></div>
+                <div class="text-sm font-semibold text-energy-400 mb-2">Populair</div>
+                <h3 class="font-display text-2xl font-bold text-white mb-1">8 kWh</h3>
+                <p class="text-gray-500 text-sm mb-6">Meest gekozen capaciteit</p>
+                <div class="text-4xl font-display font-bold text-white mb-1">€ 5.000 — 8.000</div>
+                <p class="text-gray-500 text-sm mb-8">gemiddelde prijs</p>
+                <a href="/offerte" class="btn-primary w-full text-sm py-3">Offerte aanvragen</a>
+            </div>
+
+            @* Large *@
+            <div class="glass-card p-8 text-center hover:border-energy-500/30 transition-all">
+                <div class="text-sm font-semibold text-energy-400 mb-2">Groot</div>
+                <h3 class="font-display text-2xl font-bold text-white mb-1">14 kWh</h3>
+                <p class="text-gray-500 text-sm mb-6">Voor grote gezinnen</p>
+                <div class="text-4xl font-display font-bold text-white mb-1">€ 10.000</div>
+                <p class="text-gray-500 text-sm mb-8">vanaf prijs</p>
+                <a href="/offerte" class="btn-secondary w-full text-sm py-3">Offerte aanvragen</a>
+            </div>
+        </div>
+
+        <div class="text-center mt-8 animate-on-scroll">
+            <p class="text-gray-500 text-sm">Prijzen zijn indicatief. Ontvang een exacte prijs op maat van jouw situatie.</p>
+        </div>
+    </div>
+</section>
+
+@* ===== BENEFITS ===== *@
+<section class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-energy-500/5 to-transparent pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center mb-16 animate-on-scroll">
+            <h2 class="section-title mb-4">Waarom een <span class="gradient-text">thuisbatterij</span>?</h2>
+            <p class="section-subtitle mx-auto">Met de afschaffing van de salderingsregeling in 2027 wordt een thuisbatterij steeds interessanter</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="glass-card-hover p-6 animate-on-scroll">
+                <div class="w-12 h-12 bg-energy-500/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-energy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Meer eigen energie verbruiken</h3>
+                <p class="text-gray-400 text-sm">Verhoog je zelfconsumptie van 30% naar 70-80% met een thuisbatterij.</p>
+            </div>
+
+            <div class="glass-card-hover p-6 animate-on-scroll" style="transition-delay: 100ms">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Onafhankelijk van het net</h3>
+                <p class="text-gray-400 text-sm">Minder afhankelijk van schommelende energieprijzen en netcongestie.</p>
+            </div>
+
+            <div class="glass-card-hover p-6 animate-on-scroll" style="transition-delay: 200ms">
+                <div class="w-12 h-12 bg-solar-400/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-solar-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Bespaar op je energierekening</h3>
+                <p class="text-gray-400 text-sm">Lagere elektriciteitsrekening door slimmer energieverbruik en piekdaloptimalisatie.</p>
+            </div>
+
+            <div class="glass-card-hover p-6 animate-on-scroll" style="transition-delay: 100ms">
+                <div class="w-12 h-12 bg-red-500/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Noodstroom bij uitval</h3>
+                <p class="text-gray-400 text-sm">Bepaalde thuisbatterijen voorzien je huis van stroom bij een stroomstoring.</p>
+            </div>
+
+            <div class="glass-card-hover p-6 animate-on-scroll" style="transition-delay: 200ms">
+                <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Duurzaam &amp; milieuvriendelijk</h3>
+                <p class="text-gray-400 text-sm">Verlaag je CO₂-uitstoot door meer groene energie zelf te verbruiken.</p>
+            </div>
+
+            <div class="glass-card-hover p-6 animate-on-scroll" style="transition-delay: 300ms">
+                <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                </div>
+                <h3 class="font-display font-semibold text-white mb-2">Waardestijging woning</h3>
+                <p class="text-gray-400 text-sm">Een thuisbatterij verhoogt de energiewaarde en aantrekkelijkheid van je woning.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ===== SALDERING ALERT ===== *@
+<section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card border-solar-400/30 p-8 md:p-12 text-center animate-on-scroll relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-solar-400 via-energy-500 to-solar-400"></div>
+            <div class="w-16 h-16 bg-solar-400/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <svg class="w-8 h-8 text-solar-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                </svg>
+            </div>
+            <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-4">Salderingsregeling verdwijnt in 2027</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Vanaf 1 januari 2027 kun je niet meer salderen. Stroom die je teruglevert aan het net wordt veel minder waard. 
+                Een thuisbatterij helpt je om meer eigen energie te verbruiken en flink te besparen.
+            </p>
+            <a href="/offerte" class="btn-primary">
+                Bereid je voor — Vraag nu een offerte aan
+            </a>
+        </div>
+    </div>
+</section>
+
+@* ===== TESTIMONIALS ===== *@
+<section class="py-20">
+    <TestimonialCarousel />
+</section>
+
+@* ===== NEWS PREVIEW ===== *@
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 animate-on-scroll">
+            <h2 class="section-title mb-4">Thuisbatterij <span class="gradient-text">nieuws 2026</span></h2>
+            <p class="section-subtitle mx-auto">Ontdek wat er speelt rondom thuisbatterijen in Nederland</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="glass-card-hover overflow-hidden group animate-on-scroll">
+                <div class="h-48 bg-gradient-to-br from-energy-500/20 to-blue-500/20 flex items-center justify-center">
+                    <svg class="w-16 h-16 text-energy-500/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                    </svg>
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-energy-400 mb-2">29 december 2025</div>
+                    <h3 class="font-display font-semibold text-white mb-2 group-hover:text-energy-400 transition-colors">Afschaffing salderingsregeling 2027</h3>
+                    <p class="text-gray-400 text-sm">Het einde van de salderingsregeling komt eraan. Is het aan te raden om nu al een thuisbatterij te kopen?</p>
+                </div>
+            </article>
+
+            <article class="glass-card-hover overflow-hidden group animate-on-scroll" style="transition-delay: 100ms">
+                <div class="h-48 bg-gradient-to-br from-solar-400/20 to-energy-500/20 flex items-center justify-center">
+                    <svg class="w-16 h-16 text-solar-400/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-energy-400 mb-2">27 oktober 2025</div>
+                    <h3 class="font-display font-semibold text-white mb-2 group-hover:text-energy-400 transition-colors">Nieuwe stroomtarieven 2028</h3>
+                    <p class="text-gray-400 text-sm">Vanaf 2028 gelden 4 nieuwe stroomtarieven. Hoe helpt een thuisbatterij jou te besparen?</p>
+                </div>
+            </article>
+
+            <article class="glass-card-hover overflow-hidden group animate-on-scroll" style="transition-delay: 200ms">
+                <div class="h-48 bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center">
+                    <svg class="w-16 h-16 text-blue-400/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                    </svg>
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-energy-400 mb-2">6 april 2026</div>
+                    <h3 class="font-display font-semibold text-white mb-2 group-hover:text-energy-400 transition-colors">Thuisbatterij prijzen dalen verder</h3>
+                    <p class="text-gray-400 text-sm">Door stijgende concurrentie dalen de prijzen en verbetert de kwaliteit. De terugverdientijd wordt korter.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ===== CTA BANNER ===== *@
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-energy-600 via-energy-500 to-energy-600 p-12 md:p-16 text-center animate-on-scroll">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.07%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+            <div class="relative z-10">
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">Klaar om energie te besparen?</h2>
+                <p class="text-white/80 text-lg md:text-xl max-w-2xl mx-auto mb-8">
+                    Ontvang gratis en vrijblijvend offertes van maximaal 4 erkende installateurs in jouw regio.
+                </p>
+                <a href="/offerte" class="inline-flex items-center justify-center px-10 py-5 bg-white text-energy-600 font-bold text-lg rounded-xl transition-all hover:shadow-2xl hover:-translate-y-1 hover:shadow-black/20">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    Vraag nu een offerte aan
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string _organizationSchema = @"{
+        ""@context"": ""https://schema.org"",
+        ""@type"": ""Organization"",
+        ""name"": ""Thuisbatterij"",
+        ""url"": ""https://www.thuisbatterij.nl"",
+        ""description"": ""Het grootste adviesplatform over thuisbatterijen in Nederland"",
+        ""contactPoint"": {
+            ""@type"": ""ContactPoint"",
+            ""telephone"": ""+31-20-1234567"",
+            ""contactType"": ""customer service"",
+            ""availableLanguage"": ""Dutch""
+        }
+    }";
+}

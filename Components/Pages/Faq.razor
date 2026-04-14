@@ -1,0 +1,55 @@
+@page "/faq"
+
+<SeoHead Title="Veelgestelde vragen over thuisbatterijen | Thuisbatterij"
+         Description="Antwoorden op veelgestelde vragen over thuisbatterijen: kosten, subsidies, rendabiliteit, terugverdientijd, merken en meer."
+         Keywords="thuisbatterij FAQ, veelgestelde vragen, thuisbatterij kosten, subsidie thuisbatterij, terugverdientijd, thuisbatterij kopen"
+         CanonicalUrl="https://www.thuisbatterij.nl/faq"
+         StructuredData="@_faqSchema" />
+
+<section class="pt-28 pb-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-on-scroll">
+            <h1 class="section-title mb-4">Veelgestelde <span class="gradient-text">vragen</span></h1>
+            <p class="section-subtitle mx-auto">Alles wat je wilt weten over thuisbatterijen</p>
+        </div>
+
+        <div class="animate-on-scroll">
+            <FaqAccordion Items="_faqItems" />
+        </div>
+
+        <div class="mt-16 text-center animate-on-scroll">
+            <p class="text-gray-400 mb-6">Staat je vraag er niet bij? Neem contact op met een erkende installateur voor persoonlijk advies.</p>
+            <a href="/offerte" class="btn-primary">Stel je vraag aan een vakman</a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<FaqAccordion.FaqItem> _faqItems = new()
+    {
+        new() { Question = "Wat kost een thuisbatterij in 2026?", Answer = "De prijs van een thuisbatterij bedraagt gemiddeld <strong>€ 4.000 à 10.000</strong> (excl. btw en incl. plaatsing). De exacte kosten zijn afhankelijk van het soort thuisbatterij, de capaciteit en het merk. Een thuisbatterij van 3 kWh kost vanaf € 4.000, een 8 kWh batterij kost € 5.000 à 8.000, en een 14 kWh batterij kost rond € 10.000." },
+        new() { Question = "Is een thuisbatterij rendabel?", Answer = "Ja, zeker in combinatie met zonnepanelen! Met de <strong>afschaffing van de salderingsregeling in 2027</strong>, toenemende terugleverkosten en schommelende energieprijzen wordt het steeds belangrijker om meer zelf opgewekte energie te verbruiken. Een thuisbatterij verhoogt je zelfconsumptie van 30% naar 70-80%." },
+        new() { Question = "Zijn er subsidies voor thuisbatterijen?", Answer = "Op dit moment kunnen particulieren nog <strong>geen beroep doen op een subsidie</strong> voor thuisaccu's. Wel zijn er steeds meer lobby-activiteiten om thuisbatterijen aan de ISDE-regeling toe te voegen. Sinds 2025 kunnen eigenaren van zonneparken steunen op een subsidieregeling voor verplichte thuisbatterijen. Je geniet wel van de <strong>btw-teruggave</strong> op thuisbatterijen." },
+        new() { Question = "Wat is de terugverdientijd van een thuisbatterij?", Answer = "De terugverdientijd ligt gemiddeld tussen de <strong>6 en 15 jaar</strong>, afhankelijk van de prijs, de grootte van je zonnepanelen installatie en je energieverbruik. De terugverdientijd is het laagst als je in een regio woont met hoge energiekosten of als je veel eigen stroom verbruikt." },
+        new() { Question = "Welke thuisbatterij merken bestaan er?", Answer = "Populaire merken zijn o.a. <strong>Tesla</strong> (Powerwall), <strong>LG</strong> (RESU), <strong>BYD</strong> (Battery-Box), <strong>Enphase</strong>, <strong>SolarEdge</strong>, <strong>Duracell</strong> en <strong>Kstar</strong>. Elk merk heeft zijn eigen sterke punten qua capaciteit, levensduur en prijs." },
+        new() { Question = "Kan ik met zonnepanelen en een thuisbatterij volledig onafhankelijk worden?", Answer = "In het Nederlandse klimaat is het <strong>niet mogelijk om 100% onafhankelijk</strong> te worden van het elektriciteitsnet. In de donkere wintermaanden produceren zonnepanelen te weinig stroom. Een thuisbatterij biedt wel een maximale onafhankelijkheid van <strong>60 à 70%</strong>." },
+        new() { Question = "Kan je een thuisbatterij buiten plaatsen?", Answer = "Ja, bij gebrek aan ruimte in huis kun je een thuisbatterij ook <strong>buiten plaatsen</strong>. Thuisbatterijen verdragen temperaturen van -20°C tot 50°C. Let wel: de batterij mag niet rechtstreeks op de grond staan en moet beschut zijn tegen direct zonlicht, regen en vrieskou." },
+        new() { Question = "Wat is de goedkoopste thuisbatterij?", Answer = "Lithium-ion batterijen worden het vaakst geplaatst en bieden een goede <strong>prijs-kwaliteitverhouding</strong>. Hoe hoger de capaciteit, hoe hoger de prijs. <strong>Belangrijk:</strong> laat je keuze niet enkel beïnvloeden door de prijs. Kies een batterij op maat van jouw verbruik en woonsituatie." },
+        new() { Question = "Wat is de beste thuisbatterij?", Answer = "De 'beste' thuisbatterij bestaat niet — het is altijd een batterij <strong>op maat van jouw situatie</strong>. Kies voor een merk met veel laadcycli, een capaciteit afgestemd op jouw verbruik en zonnepanelen, en laat je adviseren door een erkend installateur." },
+        new() { Question = "Hoe werkt een thuisbatterij?", Answer = "Een omvormer zet de gelijkstroom van zonnepanelen om in wisselstroom. De thuisbatterij <strong>slaat overtollige energie op</strong> die overdag wordt opgewekt. 's Avonds en 's nachts gebruik je deze opgeslagen energie. Sommige thuisbatterijen laden ook automatisch op tijdens goedkope daluren." },
+    };
+
+    private string _faqSchema => @"{
+        ""@context"": ""https://schema.org"",
+        ""@type"": ""FAQPage"",
+        ""mainEntity"": [" + string.Join(",", _faqItems.Select(f => $@"{{
+            ""@type"": ""Question"",
+            ""name"": ""{EscapeJson(f.Question)}"",
+            ""acceptedAnswer"": {{
+                ""@type"": ""Answer"",
+                ""text"": ""{EscapeJson(f.Answer)}""
+            }}
+        }}")) + "]}";
+
+    private static string EscapeJson(string s) => s.Replace("\"", "\\\"").Replace("\n", "\\n");
+}

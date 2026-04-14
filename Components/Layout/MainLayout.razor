@@ -1,0 +1,17 @@
+﻿@inherits LayoutComponentBase
+
+<div class="min-h-screen flex flex-col">
+    <NavMenu />
+
+    <main class="flex-1">
+        @Body
+    </main>
+
+    <Footer />
+</div>
+
+<div id="blazor-error-ui" class="fixed bottom-0 left-0 right-0 z-50 bg-red-600 text-white text-center p-3 hidden">
+    Er is een onverwachte fout opgetreden.
+    <a href="" class="underline ml-2">Herladen</a>
+    <a class="dismiss ml-4 cursor-pointer">✕</a>
+</div>

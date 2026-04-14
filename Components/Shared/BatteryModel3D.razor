@@ -1,0 +1,30 @@
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+
+<div id="battery-3d-canvas" class="w-full h-[400px] md:h-[500px] lg:h-[600px]"></div>
+
+@code {
+    private IJSObjectReference? _module;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/three-battery.js");
+            await _module.InvokeVoidAsync("initBatteryScene", "battery-3d-canvas");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("disposeBatteryScene");
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException) { }
+        }
+    }
+}

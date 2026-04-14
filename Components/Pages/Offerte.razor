@@ -1,0 +1,334 @@
+@page "/offerte"
+@rendermode InteractiveServer
+@inject IEmailService EmailService
+
+<SeoHead Title="Offerte aanvragen — Thuisbatterij | Gratis & Vrijblijvend"
+         Description="Vraag gratis en vrijblijvend offertes aan voor een thuisbatterij. Vergelijk erkende installateurs en bespaar op je energierekening."
+         Keywords="thuisbatterij offerte, thuisaccu offerte, offerte aanvragen, thuisbatterij kopen, installateur"
+         CanonicalUrl="https://www.thuisbatterij.nl/offerte" />
+
+<section class="min-h-screen pt-28 pb-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        @if (_submitted)
+        {
+            @* Thank you screen *@
+            <div class="text-center animate-fade-in-up">
+                <div class="w-20 h-20 bg-energy-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-energy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h1 class="section-title mb-4">Bedankt, @_model.Naam!</h1>
+                <p class="section-subtitle mx-auto mb-8">
+                    Je offerte-aanvraag is succesvol verzonden. We nemen binnen 24 uur contact met je op.
+                </p>
+                <div class="glass-card p-6 text-left max-w-md mx-auto mb-8">
+                    <h3 class="font-semibold text-white mb-3">Samenvatting</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between"><span class="text-gray-400">Gebruik:</span><span class="text-white">@_model.GebruikType</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Zonnepanelen:</span><span class="text-white">@_model.HeeftZonnepanelen</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Capaciteit:</span><span class="text-white">@_model.GewensteCapaciteit</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Postcode:</span><span class="text-white">@_model.Postcode</span></div>
+                    </div>
+                </div>
+                <a href="/" class="btn-primary">Terug naar home</a>
+            </div>
+        }
+        else
+        {
+            @* Header *@
+            <div class="text-center mb-10">
+                <h1 class="section-title mb-4">Ontvang gratis <span class="gradient-text">offertes</span></h1>
+                <p class="section-subtitle mx-auto">Vergelijk erkende installateurs en ontvang advies op maat</p>
+            </div>
+
+            @* Progress bar *@
+            <div class="mb-10">
+                <div class="flex justify-between items-center mb-3">
+                    @for (int i = 1; i <= 4; i++)
+                    {
+                        var step = i;
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition-all @(step <= _currentStep ? "bg-energy-500 text-white" : "bg-white/10 text-gray-500")">
+                                @if (step < _currentStep)
+                                {
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                }
+                                else
+                                {
+                                    @step
+                                }
+                            </div>
+                            <span class="hidden sm:inline text-sm @(step <= _currentStep ? "text-white" : "text-gray-500")">
+                                @GetStepLabel(step)
+                            </span>
+                        </div>
+                        @if (i < 4)
+                        {
+                            <div class="flex-1 h-0.5 mx-2 @(step < _currentStep ? "bg-energy-500" : "bg-white/10")"></div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <EditForm Model="_model" OnValidSubmit="HandleSubmit" FormName="offerte">
+                @* Honeypot (hidden from users, visible to bots) *@
+                <div style="position:absolute;left:-9999px;" aria-hidden="true">
+                    <InputText @bind-Value="_model.Website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                @* Step 1: Gebruik *@
+                @if (_currentStep == 1)
+                {
+                    <div class="space-y-6 animate-fade-in">
+                        <h2 class="text-xl font-display font-semibold text-white">Waar wil je de thuisbatterij gebruiken?</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" @onclick='() => SelectGebruik("Woning (particulier)")' class="glass-card p-6 text-left transition-all @(_model.GebruikType == "Woning (particulier)" ? "border-energy-500/60 bg-energy-500/10" : "hover:border-white/20")">
+                                <div class="w-12 h-12 bg-energy-500/10 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-energy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold text-white">Woning (particulier)</h3>
+                                <p class="text-gray-400 text-sm mt-1">Voor thuis gebruik</p>
+                            </button>
+                            <button type="button" @onclick='() => SelectGebruik("Kantoor / bedrijfspand (zakelijk)")' class="glass-card p-6 text-left transition-all @(_model.GebruikType == "Kantoor / bedrijfspand (zakelijk)" ? "border-energy-500/60 bg-energy-500/10" : "hover:border-white/20")">
+                                <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold text-white">Kantoor / bedrijfspand</h3>
+                                <p class="text-gray-400 text-sm mt-1">Zakelijk gebruik</p>
+                            </button>
+                        </div>
+                        @if (!string.IsNullOrEmpty(_stepError))
+                        {
+                            <p class="text-red-400 text-sm">@_stepError</p>
+                        }
+                    </div>
+                }
+
+                @* Step 2: Zonnepanelen *@
+                @if (_currentStep == 2)
+                {
+                    <div class="space-y-6 animate-fade-in">
+                        <h2 class="text-xl font-display font-semibold text-white">Heb je al zonnepanelen?</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" @onclick='() => SelectZonnepanelen("Ja, ik heb al zonnepanelen")' class="glass-card p-6 text-left transition-all @(_model.HeeftZonnepanelen == "Ja, ik heb al zonnepanelen" ? "border-energy-500/60 bg-energy-500/10" : "hover:border-white/20")">
+                                <div class="w-12 h-12 bg-solar-400/10 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-solar-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold text-white">Ja, ik heb al zonnepanelen</h3>
+                            </button>
+                            <button type="button" @onclick='() => SelectZonnepanelen("Nee, ik heb (nog) geen zonnepanelen")' class="glass-card p-6 text-left transition-all @(_model.HeeftZonnepanelen == "Nee, ik heb (nog) geen zonnepanelen" ? "border-energy-500/60 bg-energy-500/10" : "hover:border-white/20")">
+                                <div class="w-12 h-12 bg-gray-500/10 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold text-white">Nee, (nog) geen zonnepanelen</h3>
+                            </button>
+                        </div>
+                        @if (!string.IsNullOrEmpty(_stepError))
+                        {
+                            <p class="text-red-400 text-sm">@_stepError</p>
+                        }
+                        <button type="button" @onclick="PreviousStep" class="text-gray-400 hover:text-white text-sm transition-colors">
+                            ← Vorige stap
+                        </button>
+                    </div>
+                }
+
+                @* Step 3: Capaciteit *@
+                @if (_currentStep == 3)
+                {
+                    <div class="space-y-6 animate-fade-in">
+                        <h2 class="text-xl font-display font-semibold text-white">Welke capaciteit zoek je?</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            @foreach (var cap in _capaciteiten)
+                            {
+                                var c = cap;
+                                <button type="button" @onclick="() => SelectCapaciteit(c.Value)" class="glass-card p-6 text-left transition-all @(_model.GewensteCapaciteit == c.Value ? "border-energy-500/60 bg-energy-500/10" : "hover:border-white/20")">
+                                    <h3 class="font-semibold text-white">@c.Value</h3>
+                                    <p class="text-gray-400 text-sm mt-1">@c.Description</p>
+                                </button>
+                            }
+                        </div>
+                        @if (!string.IsNullOrEmpty(_stepError))
+                        {
+                            <p class="text-red-400 text-sm">@_stepError</p>
+                        }
+                        <button type="button" @onclick="PreviousStep" class="text-gray-400 hover:text-white text-sm transition-colors">
+                            ← Vorige stap
+                        </button>
+                    </div>
+                }
+
+                @* Step 4: Contact *@
+                @if (_currentStep == 4)
+                {
+                    <div class="space-y-6 animate-fade-in">
+                        <h2 class="text-xl font-display font-semibold text-white">Je contactgegevens</h2>
+                        <DataAnnotationsValidator />
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Naam *</label>
+                                <InputText @bind-Value="_model.Naam" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-energy-500 focus:ring-1 focus:ring-energy-500 transition-colors outline-none" placeholder="Jan de Vries" />
+                                <ValidationMessage For="() => _model.Naam" class="text-red-400 text-sm mt-1" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">E-mail *</label>
+                                <InputText @bind-Value="_model.Email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-energy-500 focus:ring-1 focus:ring-energy-500 transition-colors outline-none" placeholder="jan@voorbeeld.nl" />
+                                <ValidationMessage For="() => _model.Email" class="text-red-400 text-sm mt-1" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Telefoon *</label>
+                                <InputText @bind-Value="_model.Telefoon" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-energy-500 focus:ring-1 focus:ring-energy-500 transition-colors outline-none" placeholder="06 12345678" />
+                                <ValidationMessage For="() => _model.Telefoon" class="text-red-400 text-sm mt-1" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Postcode *</label>
+                                <InputText @bind-Value="_model.Postcode" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-energy-500 focus:ring-1 focus:ring-energy-500 transition-colors outline-none" placeholder="1234 AB" />
+                                <ValidationMessage For="() => _model.Postcode" class="text-red-400 text-sm mt-1" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Bericht (optioneel)</label>
+                            <InputTextArea @bind-Value="_model.Bericht" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-energy-500 focus:ring-1 focus:ring-energy-500 transition-colors outline-none h-24 resize-none" placeholder="Vertel ons meer over je wensen..." />
+                        </div>
+
+                        <div class="flex items-center justify-between gap-4 pt-4">
+                            <button type="button" @onclick="PreviousStep" class="text-gray-400 hover:text-white text-sm transition-colors">
+                                ← Vorige stap
+                            </button>
+                            <button type="submit" class="btn-primary" disabled="@_submitting">
+                                @if (_submitting)
+                                {
+                                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    <span>Verzenden...</span>
+                                }
+                                else
+                                {
+                                    <span>Offerte aanvragen</span>
+                                }
+                            </button>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(_submitError))
+                        {
+                            <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-red-400 text-sm">
+                                @_submitError
+                            </div>
+                        }
+                    </div>
+                }
+            </EditForm>
+
+            @* How it works *@
+            <div class="mt-16 glass-card p-8">
+                <h3 class="font-display font-semibold text-white mb-6 text-center">Zo helpt Thuisbatterij bij jouw project:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-10 h-10 bg-energy-500 rounded-full flex items-center justify-center mx-auto mb-3 text-white font-bold">1</div>
+                        <h4 class="font-semibold text-white mb-1">Beschrijf je project</h4>
+                        <p class="text-gray-400 text-sm">Laat ons weten wat je nodig hebt. Hoe meer info, hoe beter!</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-10 h-10 bg-energy-500 rounded-full flex items-center justify-center mx-auto mb-3 text-white font-bold">2</div>
+                        <h4 class="font-semibold text-white mb-1">Vergelijk offertes</h4>
+                        <p class="text-gray-400 text-sm">Ontvang vrijblijvend advies en offertes van erkende installateurs.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-10 h-10 bg-energy-500 rounded-full flex items-center justify-center mx-auto mb-3 text-white font-bold">3</div>
+                        <h4 class="font-semibold text-white mb-1">Kies &amp; bespaar!</h4>
+                        <p class="text-gray-400 text-sm">Kies de installateur die bij je past, tegen de beste prijs.</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private OfferteRequest _model = new();
+    private int _currentStep = 1;
+    private bool _submitted;
+    private bool _submitting;
+    private string? _stepError;
+    private string? _submitError;
+
+    private readonly List<(string Value, string Description)> _capaciteiten = new()
+    {
+        ("Klein (3-5 kWh)", "Ideaal voor 1-2 personen of klein verbruik"),
+        ("Medium (5-10 kWh)", "Meest gekozen, geschikt voor gemiddeld gezin"),
+        ("Groot (10+ kWh)", "Voor grote gezinnen of hoog verbruik"),
+        ("Weet ik nog niet", "Laat een vakman je adviseren"),
+    };
+
+    private string GetStepLabel(int step) => step switch
+    {
+        1 => "Gebruik",
+        2 => "Zonnepanelen",
+        3 => "Capaciteit",
+        4 => "Gegevens",
+        _ => ""
+    };
+
+    private void SelectGebruik(string value)
+    {
+        _model.GebruikType = value;
+        _stepError = null;
+        _currentStep = 2;
+    }
+
+    private void SelectZonnepanelen(string value)
+    {
+        _model.HeeftZonnepanelen = value;
+        _stepError = null;
+        _currentStep = 3;
+    }
+
+    private void SelectCapaciteit(string value)
+    {
+        _model.GewensteCapaciteit = value;
+        _stepError = null;
+        _currentStep = 4;
+    }
+
+    private void PreviousStep()
+    {
+        _stepError = null;
+        if (_currentStep > 1) _currentStep--;
+    }
+
+    private async Task HandleSubmit()
+    {
+        // Honeypot check
+        if (!string.IsNullOrEmpty(_model.Website)) return;
+
+        _submitting = true;
+        _submitError = null;
+        StateHasChanged();
+
+        var success = await EmailService.SendOfferteRequestAsync(_model);
+
+        if (success)
+        {
+            _submitted = true;
+        }
+        else
+        {
+            _submitError = "Er is iets misgegaan bij het verzenden. Probeer het later opnieuw.";
+        }
+
+        _submitting = false;
+    }
+}

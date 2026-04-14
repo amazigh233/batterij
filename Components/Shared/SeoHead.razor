@@ -1,0 +1,38 @@
+@using Microsoft.AspNetCore.Components.Web
+
+<HeadContent>
+    <title>@Title</title>
+    <meta name="description" content="@Description" />
+    <meta name="keywords" content="@Keywords" />
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    @* Open Graph *@
+    <meta property="og:title" content="@Title" />
+    <meta property="og:description" content="@Description" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:image" content="@OgImage" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content="Thuisbatterij" />
+
+    @* Twitter Card *@
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@Title" />
+    <meta name="twitter:description" content="@Description" />
+    <meta name="twitter:image" content="@OgImage" />
+
+    @* Additional structured data *@
+    @if (StructuredData is not null)
+    {
+        <script type="application/ld+json">@((MarkupString)StructuredData)</script>
+    }
+</HeadContent>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Thuisbatterij — Sla je energie slim op";
+    [Parameter] public string Description { get; set; } = "Vergelijk thuisbatterijen, ontvang gratis offertes en bespaar op je energierekening. Compleet adviesplatform over thuisbatterijen in Nederland.";
+    [Parameter] public string Keywords { get; set; } = "thuisbatterij, thuisaccu, zonnepanelen, energieopslag, offerte, prijs, vergelijken";
+    [Parameter] public string CanonicalUrl { get; set; } = "https://www.thuisbatterij.nl";
+    [Parameter] public string OgImage { get; set; } = "https://www.thuisbatterij.nl/images/og-image.jpg";
+    [Parameter] public string? StructuredData { get; set; }
+}
